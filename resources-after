@@ -1,0 +1,90 @@
+root@bc-vps-675:~# ls
+snap
+root@bc-vps-675:~# cat/etc/os-release -a
+bash: cat/etc/os-release: No such file or directory
+root@bc-vps-675:~# free -h
+               total        used        free      shared  buff/cache   available
+Mem:           957Mi       740Mi        66Mi       3.0Mi       151Mi        70Mi
+Swap:          2.0Gi       1.4Gi       659Mi
+root@bc-vps-675:~# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            96M  996K   95M   2% /run
+/dev/vda1        25G  9.5G   15G  40% /
+tmpfs           479M     0  479M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/vda15      105M  6.1M   99M   6% /boot/efi
+tmpfs            96M  4.0K   96M   1% /run/user/0
+root@bc-vps-675:~# systemctl list-units --type=service --state=running
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION                                   
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  droplet-agent.service       loaded active running The DigitalOcean Droplet Agent
+  getty@tty1.service          loaded active running Getty on tty1
+  networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+  rsyslog.service             loaded active running System Logging Service
+  serial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0
+  snapd.service               loaded active running Snap Daemon
+  ssh.service                 loaded active running OpenBSD Secure Shell server
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-networkd.service    loaded active running Network Configuration
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-timesyncd.service   loaded active running Network Time Synchronization
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  user@0.service              loaded active running User Manager for UID 0
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+16 loaded units listed.
+root@bc-vps-675:~# ls_release -a
+Command 'ls_release' not found, did you mean:
+  command 'lsb_release' from deb lsb-release (11.1.0ubuntu4)
+Try: apt install <deb name>
+root@bc-vps-675:~# lsb_release -a
+No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 22.04.5 LTS
+Release:        22.04
+Codename:       jammy
+root@bc-vps-675:~# systemctl disable --now
+Too few arguments.
+root@bc-vps-675:~# sudo systemctl disable --now cups avahi-daemon modemmanager bluetooth apport popularity-contest
+apport.service is not a native service, redirecting to systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install disable apport
+Failed to disable unit: Unit file cups.service does not exist.
+root@bc-vps-675:~# sudo systemctl disable --now unattended-upgrades
+Synchronizing state of unattended-upgrades.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install disable unattended-upgrades
+root@bc-vps-675:~# sudo systemctl disable --now snapd.service snapd.socket
+root@bc-vps-675:~# sudo systemctl disable --now multipathd.service
+root@bc-vps-675:~# systemctl is-active cups avahi-daemon modemmanager bluetooth apport snapd multipathd
+inactive
+inactive
+inactive
+inactive
+inactive
+inactive
+inactive
+root@bc-vps-675:~# free -h
+               total        used        free      shared  buff/cache   available
+Mem:           957Mi       715Mi        77Mi       3.0Mi       164Mi        95Mi
+Swap:          2.0Gi       1.2Gi       869Mi
+root@bc-vps-675:~# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            96M  992K   95M   2% /run
+/dev/vda1        25G  9.5G   15G  40% /
+tmpfs           479M     0  479M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/vda15      105M  6.1M   99M   6% /boot/efi
+tmpfs            96M  4.0K   96M   1% /run/user/0
+root@bc-vps-675:~# reserouces-before.txt
+reserouces-before.txt: command not found
+root@bc-vps-675:~# resources-before.txt
+resources-before.txt: command not found
+root@bc-vps-675:~# systemctl disable --now
+Too few arguments.
+root@bc-vps-675:~# sudo systemctl disable --now unattended-upgrades
+Synchronizing state of unattended-upgrades.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install disable unattended-upgrades
+root@bc-vps-675:~# sudo systemctl disable --now snapd.service snapd.socket
